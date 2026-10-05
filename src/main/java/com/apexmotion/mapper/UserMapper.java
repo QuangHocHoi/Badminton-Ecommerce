@@ -6,7 +6,7 @@ import org.mapstruct.Mapping;
 import com.apexmotion.dto.respone.UserRespone;
 import com.apexmotion.entity.User;
 
-@Mapper
+@Mapper(componentModel = "spring")
 public interface UserMapper {
     // Chuyển User entity → UserResponse DTO
     // MapStruct tự match: user.id → response.id, user.email → response.email...

@@ -1,6 +1,5 @@
 package com.apexmotion.security;
 
-import java.util.Collection;
 import java.util.Collections;
 
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -17,7 +16,7 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 public class CustomerUserDetailService implements UserDetailsService {
-	private UserRepository userRepository;
+	private final UserRepository userRepository;
 	@Override
 	public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
 		User user = userRepository.findByEmail(email)
@@ -26,7 +25,7 @@ public class CustomerUserDetailService implements UserDetailsService {
 		return new org.springframework.security.core.userdetails.User(
 				user.getEmail(),
 				user.getPasswordHash(),
-				Collections.singletonList(new SimpleGrantedAuthority("Role" + user.getRole().name()))
+				Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))
 				);
 	}
 	public User loadUserById (long id) {
